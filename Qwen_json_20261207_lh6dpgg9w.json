@@ -1,0 +1,11 @@
+{
+  "name": "Знакомства VK",
+  "description": "Приложение для знакомств внутри ВКонтакте",
+  "version": "1.0.0",
+  "platform": "web",
+  "permissions": ["photos", "friends", "messages"],
+  "settings": {
+    "theme": "light",
+    "orientation": "portrait"
+  }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Знакомства VK</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://vk.com/js/api/vk.openapi.js"></script>
+</head>
+<body>
+    <!-- Экран авторизации -->
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <h1>💕 Знакомства VK</h1>
+            <p>Найди свою вторую половинку!</p>
+            <button id="login-btn" class="btn-primary">Войти через VK</button>
+        </div>
+    </div>
+
+    <!-- Главный экран -->
+    <div id="main-screen" class="screen">
+        <!-- Шапка -->
+        <header class="header">
+            <h2>Знакомства</h2>
+            <div class="user-info">
+                <img id="user-avatar" src="" alt="Avatar">
+                <span id="user-name"></span>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <nav class="navigation">
+            <button class="nav-btn active" data-tab="discover">🔍 Поиск</button>
+            <button class="nav-btn" data-tab="matches">❤️ Пары</button>
+            <button class="nav-btn" data-tab="messages">💬 Сообщения</button>
+            <button class="nav-btn" data-tab="profile">👤 Профиль</button>
+        </nav>
+
+        <!-- Контент -->
+        <main class="content">
+            <!-- Вкладка "Поиск" -->
+            <div id="discover-tab" class="tab-content active">
+                <div class="card-stack">
+                    <div id="current-card" class="card">
+                        <img id="card-photo" src="" alt="User photo">
+                        <div class="card-info">
+                            <h3 id="card-name"></h3>
+                            <p id="card-age"></p>
+                            <p id="card-bio"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="dislike-btn" class="action-btn dislike">❌</button>
+                    <button id="like-btn" class="action-btn like">❤️</button>
+                </div>
+            </div>
+
+            <!-- Вкладка "Пары" -->
+            <div id="matches-tab" class="tab-content">
+                <h3>Ваши пары</h3>
+                <div id="matches-list" class="matches-grid"></div>
+            </div>
+
+            <!-- Вкладка "Сообщения" -->
+            <div id="messages-tab" class="tab-content">
+                <h3>Диалоги</h3>
+                <div id="conversations-list" class="conversations"></div>
+            </div>
+
+            <!-- Вкладка "Профиль" -->
+            <div id="profile-tab" class="tab-content">
+                <div class="profile-card">
+                    <img id="profile-photo" src="" alt="Profile photo">
+                    <h3 id="profile-name"></h3>
+                    <p id="profile-age"></p>
+                    
+                    <form id="edit-profile-form">
+                        <div class="form-group">
+                            <label>О себе:</label>
+                            <textarea id="bio-input" rows="4" placeholder="Расскажите о себе..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Интересы:</label>
+                            <input type="text" id="interests-input" placeholder="Музыка, спорт, путешествия...">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Город:</label>
+                            <input type="text" id="city-input">
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Сохранить</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
